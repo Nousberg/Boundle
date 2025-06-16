@@ -64,7 +64,6 @@ namespace Assets.Scripts.Ui.Multiplayer
                 if (!room.IsVisible || room.PlayerCount < 1)
                     continue;
 
-                Debug.Log(room.Name);
                 string roomPass = room.CustomProperties[Connector.ROOM_HASHTABLE_PASS_KEY] == null ? string.Empty : room.CustomProperties[Connector.ROOM_HASHTABLE_PASS_KEY].ToString();
 
                 GameObject roomElement;

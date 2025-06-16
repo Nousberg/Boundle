@@ -23,12 +23,13 @@ MonoBehaviour:
     type: 3}
   <MyType>k__BackingField: 0
   <DamageType>k__BackingField: 2
-  <Damage>k__BackingField: 5
+  <Damage>k__BackingField: 1020
   <PushStrenght>k__BackingField: 5
   <Spread>k__BackingField: 0
   <Recoil>k__BackingField: 0
   <FireRate>k__BackingField: 0.7
   <ReloadDuration>k__BackingField: 0
+  <ReloadSpeed>k__BackingField: 0
   <Range>k__BackingField: 5
   <BulletsPerShot>k__BackingField: 1
   <BaseAmmo>k__BackingField: 0
@@ -37,5 +38,6 @@ MonoBehaviour:
   <FireSoundId>k__BackingField: 0
   <ReloadSoundId>k__BackingField: 0
   <NoAmmoSoundId>k__BackingField: 0
+  <SoundSourceId>k__BackingField: 0
   <AimedFovChange>k__BackingField: 0
   <AimedPosition>k__BackingField: {x: 0, y: 0, z: 0}

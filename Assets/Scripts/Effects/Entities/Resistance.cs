@@ -1,4 +1,5 @@
 ﻿using Assets.Scripts.Entities;
+using UnityEngine;
 
 namespace Assets.Scripts.Effects
 {
@@ -11,6 +12,7 @@ namespace Assets.Scripts.Effects
         public override void ModifyDamage(ref float amount, DamageData.DamageType type, Entity attacker)
         {
             amount *= 100f / (100f + Amplifier);
+            Debug.Log(amount);
         }
         public override void CombineEffects(Effect effect)
         {

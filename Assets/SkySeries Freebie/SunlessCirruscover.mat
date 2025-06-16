@@ -35,8 +35,8 @@ Material:
     m_Floats:
     - <noninit>: 0
     - _Exposure: 0.95
-    - _Rotation: 11612.753
+    - _Rotation: 12303.015
     m_Colors:
     - <noninit>: {r: 0, g: 9.254479e-35, b: 0, a: 9.254442e-35}
-    - _Tint: {r: 0.71494627, g: 0.52408355, b: 0.52408355, a: 1}
+    - _Tint: {r: 0.36104566, g: 0.21441306, b: 0.21441306, a: 1}
   m_BuildTextureStacks: []
