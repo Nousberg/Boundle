@@ -1,6 +1,6 @@
-﻿using Assets.Scripts.Entities;
+﻿using Boundle.Entities;
 
-namespace Assets.Scripts.Core.Interfaces
+namespace Boundle.Core.Interfaces
 {
     public interface IDamageable
     {

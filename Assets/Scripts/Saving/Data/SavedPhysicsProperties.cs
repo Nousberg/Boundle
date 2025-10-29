@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace Assets.Scripts.Saving.Data
+namespace Boundle.Saving.Data
 {
     [Serializable]
     public class SavedPhysicsProperties : SavedElement

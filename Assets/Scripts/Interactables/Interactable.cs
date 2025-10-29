@@ -1,4 +1,4 @@
-namespace Assets.Scripts.Interactables
+namespace Boundle.Interactables
 {
     public interface Interactable
     {

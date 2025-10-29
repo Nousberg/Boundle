@@ -1,7 +1,7 @@
-using Assets.Scripts.Vehicles.Cars.Scriptables;
+using Boundle.Vehicles.Cars.Scriptables;
 using UnityEngine;
 
-namespace Assets.Scripts.Vehicles.Cars
+namespace Boundle.Vehicles.Cars
 {
     public class CarController : MonoBehaviour
     {

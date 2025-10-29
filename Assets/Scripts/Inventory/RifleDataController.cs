@@ -1,6 +1,6 @@
 ﻿using UnityEngine;
 
-namespace Assets.Scripts.Inventory
+namespace Boundle.Inventory
 {
     public class RifleDataController : WeaponDataController
     {

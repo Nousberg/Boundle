@@ -1,14 +1,14 @@
-﻿using System;
-using System.Collections;
+using System;
 using System.Collections.Generic;
 using System.IO;
-using Assets.Scripts.Core.Mods;
+using Boundle.Core.Mods;
+using Cysharp.Threading.Tasks;
 using Newtonsoft.Json;
 using Photon.Pun;
 using Photon.Realtime;
 using UnityEngine;
 
-namespace Assets.Scripts.Network
+namespace Boundle.Network
 {
     [RequireComponent(typeof(ModsLoader))]
     public class Connector : MonoBehaviourPunCallbacks
@@ -49,7 +49,7 @@ namespace Assets.Scripts.Network
         public override void OnConnectedToMaster()
         {
             if (PhotonNetwork.IsConnected && !PhotonNetwork.OfflineMode && PhotonNetwork.NetworkClientState != ClientState.JoiningLobby && !PhotonNetwork.InLobby)
-                StartCoroutine(JoinLobbyWhenReady());
+                JoinLobbyWhenReadyAsync(this.GetCancellationTokenOnDestroy()).Forget();
         }
 
         public override void OnJoinedRoom()
@@ -83,12 +83,12 @@ namespace Assets.Scripts.Network
             if (maxPlayers < 0 || maxPlayers > ROOM_MAX_PLAYERS)
                 return;
 
-            StartCoroutine(CreateNativeOnlineRoom(name, maxPlayers, sceneId, privateMode, password, description, bannerLink));
+            CreateNativeOnlineRoomAsync(name, maxPlayers, sceneId, privateMode, password, description, bannerLink, this.GetCancellationTokenOnDestroy()).Forget();
         }
 
-        private IEnumerator CreateNativeOnlineRoom(string name, int maxPlayers, int sceneId, bool privateMode, string password = "", string description = "", string bannerLink = "")
+        private async UniTask CreateNativeOnlineRoomAsync(string name, int maxPlayers, int sceneId, bool privateMode, string password = "", string description = "", string bannerLink = "", System.Threading.CancellationToken cancellationToken = default)
         {
-            yield return new WaitUntil(() => PhotonNetwork.IsConnectedAndReady && PhotonNetwork.InLobby);
+            await UniTask.WaitUntil(() => PhotonNetwork.IsConnectedAndReady && PhotonNetwork.InLobby, cancellationToken: cancellationToken);
 
             List<string> modLinks = new List<string>();
 
@@ -143,28 +143,29 @@ namespace Assets.Scripts.Network
 
         public void CreateOfflineRoom(int sceneIndex)
         {
-            StartCoroutine(CreateNativeOfflineRoom(sceneIndex));
+            CreateNativeOfflineRoomAsync(sceneIndex, this.GetCancellationTokenOnDestroy()).Forget();
         }
 
-        private IEnumerator CreateNativeOfflineRoom(int sceneIndex)
+        private async UniTask CreateNativeOfflineRoomAsync(int sceneIndex, System.Threading.CancellationToken cancellationToken)
         {
             if (!PhotonNetwork.OfflineMode)
             {
                 PhotonNetwork.Disconnect();
-                yield return new WaitUntil(() => !PhotonNetwork.IsConnected);
-                yield return new WaitForSeconds(0.5f);
+                await UniTask.WaitUntil(() => !PhotonNetwork.IsConnected, cancellationToken: cancellationToken);
+                await UniTask.Delay(500, cancellationToken: cancellationToken);
             }
 
             PhotonNetwork.OfflineMode = true;
-            yield return new WaitForSeconds(0.1f);
+            await UniTask.Delay(100, cancellationToken: cancellationToken);
             PhotonNetwork.CreateRoom("Singleplayer Room", new RoomOptions { IsVisible = false, IsOpen = true });
             PhotonNetwork.LoadLevel(sceneIndex);
 
             OnRoomCreation?.Invoke();
         }
-        private IEnumerator JoinLobbyWhenReady()
+
+        private async UniTask JoinLobbyWhenReadyAsync(System.Threading.CancellationToken cancellationToken)
         {
-            yield return new WaitForSeconds(0.3f);
+            await UniTask.Delay(300, cancellationToken: cancellationToken);
 
             if (PhotonNetwork.IsConnectedAndReady)
                 PhotonNetwork.JoinLobby();

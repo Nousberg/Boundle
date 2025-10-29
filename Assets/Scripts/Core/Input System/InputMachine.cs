@@ -1,9 +1,9 @@
-﻿using Assets.Scripts.Core.InputSystem;
+﻿using Boundle.Core.InputSystem;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-namespace Assets.Scripts.Core.Input_System
+namespace Boundle.Core.Input_System
 {
     [RequireComponent(typeof(InputHandler))]
     public class InputMachine : MonoBehaviour

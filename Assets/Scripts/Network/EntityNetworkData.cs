@@ -1,10 +1,11 @@
-﻿using Assets.Scripts.Spawning;
+﻿using Boundle.Spawning;
 using Photon.Pun;
 using Photon.Realtime;
 using System;
 using UnityEngine;
+using R3;
 
-namespace Assets.Scripts.Network
+namespace Boundle.Network
 {
     public class EntityNetworkData : MonoBehaviourPunCallbacks, IPunObservable
     {
@@ -14,8 +15,10 @@ namespace Assets.Scripts.Network
         [field: SerializeField] public string Nametag { get; private set; }
         [field: SerializeField] public string UUID { get; private set; }
 
-        public event Action OnNametagEdit;
-        public event Action OnRightsEdit;
+        private readonly Subject onNametagEditSubject = new Subject();
+        public Observable OnNametagEdit => onNametagEditSubject;
+        private readonly Subject onRightsEditSubject = new Subject();
+        public Observable OnRightsEdit => onRightsEditSubject;
 
         public PhotonView view => GetComponent<PhotonView>();
 
@@ -28,7 +31,7 @@ namespace Assets.Scripts.Network
         private void RPC_SetRights(byte targetRights)
         {
             EntityRights = (Rights)targetRights;
-            OnRightsEdit?.Invoke();
+            onRightsEditSubject.OnNext();
         }
 
         public bool SetRigths(EntityNetworkData initiator, Rights rigths, bool ignoreDifference)
@@ -46,7 +49,7 @@ namespace Assets.Scripts.Network
             if (!immutableNametag && !string.IsNullOrEmpty(value))
             {
                 Nametag = value;
-                OnNametagEdit?.Invoke();
+                onNametagEditSubject.OnNext();
             }
         }
 

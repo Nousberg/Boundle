@@ -1,10 +1,10 @@
 ﻿using System;
-using Assets.Scripts.Network;
-using Assets.Scripts.Ui.ARD;
+using Boundle.Network;
+using Boundle.Ui.ARD;
 using Photon.Pun;
 using UnityEngine;
 
-namespace Assets.Scripts.Interactables
+namespace Boundle.Interactables
 {
     public class InteractableARD : MonoBehaviour, Interactable, IPunObservable
     {

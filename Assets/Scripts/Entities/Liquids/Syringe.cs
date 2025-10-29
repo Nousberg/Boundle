@@ -1,7 +1,7 @@
 ﻿using System;
 using UnityEngine;
 
-namespace Assets.Scripts.Entities.Liquids
+namespace Boundle.Entities.Liquids
 {
     [RequireComponent(typeof(LiquidContainer))]
     public class Syringe : MonoBehaviour

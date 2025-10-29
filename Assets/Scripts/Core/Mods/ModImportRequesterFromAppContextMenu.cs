@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace Assets.Scripts.Core.Mods
+namespace Boundle.Core.Mods
 {
     [RequireComponent(typeof(ModsLoader))]
     public class ModImportRequesterFromAppContextMenu : MonoBehaviour

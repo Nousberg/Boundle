@@ -1,11 +1,14 @@
-﻿using Assets.Scripts.Movement;
+﻿using Boundle.Movement;
 using UnityEngine;
+using R3;
+using System;
 
-namespace Assets.Scripts.Entities.Abilities
+namespace Boundle.Entities.Abilities
 {
     [RequireComponent(typeof(MovementController), typeof(Entity))]
     public class FlyAbility : Ability
     {
+        private readonly CompositeDisposable disposables = new CompositeDisposable();
         [Header("Properties")]
         [Range(0f, 1f)][SerializeField] private float criticalDamage;
 
@@ -16,7 +19,7 @@ namespace Assets.Scripts.Entities.Abilities
 
         protected override void OnInit()
         {
-            player.OnDamageTaken += CheckDamageConditions;
+            player.OnDamageTaken.Subscribe(CheckDamageConditions).AddTo(disposables);
         }
 
         protected override void ToggleAbility()
@@ -52,8 +55,9 @@ namespace Assets.Scripts.Entities.Abilities
 
         private void OnDestroy()
         {
+            disposables.Dispose();
             if (player != null)
-                player.OnDamageTaken -= CheckDamageConditions;
+                // Disposed via CompositeDisposable
         }
     }
 }

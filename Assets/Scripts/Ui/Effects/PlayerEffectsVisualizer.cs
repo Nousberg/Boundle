@@ -1,12 +1,12 @@
-using Assets.Scripts.Effects;
-using Assets.Scripts.Ui.Effects.Sciptables;
+using Boundle.Effects;
+using Boundle.Ui.Effects.Sciptables;
 using DG.Tweening;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
-using System.Collections;
+using Cysharp.Threading.Tasks;
 
-namespace Assets.Scripts.Ui.Effects
+namespace Boundle.Ui.Effects
 {
     public class PlayerEffectsVisualizer : MonoBehaviour
     {
@@ -45,12 +45,12 @@ namespace Assets.Scripts.Ui.Effects
                 effect.icon.fillAmount = Mathf.Lerp(effect.icon.fillAmount, (float)effect.effect.RemainingLifetime / effect.effect.Duration, disaspearedEffectAnimOpacitySpeed * Time.deltaTime);
             }
         }
-        private IEnumerator HandleEffectEndOpacity(Image effect)
+        private async UniTask HandleEffectEndOpacityAsync(Image effect, System.Threading.CancellationToken cancellationToken)
         {
             while (effect != null && effect.fillAmount > 0.01f)
             {
                 effect.fillAmount = Mathf.Lerp(effect.fillAmount, 0f, disaspearedEffectAnimOpacitySpeed * Time.deltaTime);
-                yield return null;
+                await UniTask.Yield(cancellationToken);
             }
         }
         private void EffectDisaspearAnim(Effect effect)
@@ -73,7 +73,7 @@ namespace Assets.Scripts.Ui.Effects
                     effectObjects.Remove(effectUi);
                 });
 
-            StartCoroutine(HandleEffectEndOpacity(effectUi.icon));
+            HandleEffectEndOpacityAsync(effectUi.icon, this.GetCancellationTokenOnDestroy()).Forget();
         }
         private void VisualizeEffects()
         {

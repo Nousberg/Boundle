@@ -1,7 +1,7 @@
-﻿using Assets.Scripts.Entities.Liquids;
+﻿using Boundle.Entities.Liquids;
 using System;
 
-namespace Assets.Scripts.Saving.Data.LiquidsData
+namespace Boundle.Saving.Data.LiquidsData
 {
     [Serializable]
     public class SavedLqiuid

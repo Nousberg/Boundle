@@ -1,17 +1,17 @@
-﻿using Assets.Scripts.Core;
-using Assets.Scripts.Core.Environment;
-using Assets.Scripts.Core.Input_System;
-using Assets.Scripts.Core.Sound;
-using Assets.Scripts.Entities;
-using Assets.Scripts.Entities.Abilities;
-using Assets.Scripts.Inventory;
-using Assets.Scripts.Inventory.View;
-using Assets.Scripts.Movement;
-using Assets.Scripts.Ui.Inventory;
+﻿using Boundle.Core;
+using Boundle.Core.Environment;
+using Boundle.Core.Input_System;
+using Boundle.Core.Sound;
+using Boundle.Entities;
+using Boundle.Entities.Abilities;
+using Boundle.Inventory;
+using Boundle.Inventory.View;
+using Boundle.Movement;
+using Boundle.Ui.Inventory;
 using Photon.Pun;
 using UnityEngine;
 
-namespace Assets.Scripts.Spawning
+namespace Boundle.Spawning
 {
     [RequireComponent(typeof(PhotonView))]
     public class SummonablePlayer : Summonable

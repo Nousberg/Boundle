@@ -1,7 +1,7 @@
-﻿using Assets.Scripts.Core.InputSystem;
+﻿using Boundle.Core.InputSystem;
 using UnityEngine;
 
-namespace Assets.Scripts.Entities.Abilities.Scriptables
+namespace Boundle.Entities.Abilities.Scriptables
 {
 
     [CreateAssetMenu(fileName = "AbilityData", menuName = "ScriptableObjects/Abilities/AbilityData")]

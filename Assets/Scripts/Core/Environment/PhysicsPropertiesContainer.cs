@@ -1,7 +1,7 @@
 ﻿using UnityEngine;
 using Photon.Pun;
 
-namespace Assets.Scripts.Core.Environment
+namespace Boundle.Core.Environment
 {
     [RequireComponent(typeof(PhotonView))]
     public class PhysicsPropertiesContainer : MonoBehaviourPun, IPunObservable

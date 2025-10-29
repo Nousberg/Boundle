@@ -1,9 +1,9 @@
-﻿using Assets.Scripts.Network;
+﻿using Boundle.Network;
 using Photon.Pun;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-namespace Assets.Scripts.Ui.Multiplayer
+namespace Boundle.Ui.Multiplayer
 {
     public class PlayerValidator : MonoBehaviourPunCallbacks
     {

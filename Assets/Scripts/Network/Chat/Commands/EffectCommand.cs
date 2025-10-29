@@ -1,12 +1,12 @@
-﻿using Assets.Scripts.Effects;
-using Assets.Scripts.Entities;
-using Assets.Scripts.Inventory;
+﻿using Boundle.Effects;
+using Boundle.Entities;
+using Boundle.Inventory;
 using Photon.Pun;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 
-namespace Assets.Scripts.Network.Chat.Commands
+namespace Boundle.Network.Chat.Commands
 {
     public class EffectCommand : Command
     {

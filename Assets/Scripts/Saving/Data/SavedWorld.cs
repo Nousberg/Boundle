@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 
-namespace Assets.Scripts.Saving.Data
+namespace Boundle.Saving.Data
 {
     [Serializable]
     public class SavedWorld

@@ -1,11 +1,11 @@
-﻿using Assets.Scripts.Network;
-using Assets.Scripts.Ui.Multiplayer.Scriptables;
+﻿using Boundle.Network;
+using Boundle.Ui.Multiplayer.Scriptables;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace Assets.Scripts.Ui.Multiplayer
+namespace Boundle.Ui.Multiplayer
 {
     [RequireComponent(typeof(SceneInfo))]
     public class RoomCreator : MonoBehaviour

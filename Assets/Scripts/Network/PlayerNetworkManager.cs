@@ -1,8 +1,8 @@
-﻿using Assets.Scripts.Core;
+﻿using Boundle.Core;
 using Photon.Pun;
 using UnityEngine;
 
-namespace Assets.Scripts.Network
+namespace Boundle.Network
 {
     public class PlayerNetworkManager : MonoBehaviour
     {

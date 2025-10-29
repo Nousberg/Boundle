@@ -1,15 +1,18 @@
-using Assets.Scripts.Core.Input_System;
-using Assets.Scripts.Core.InputSystem;
-using Assets.Scripts.Entities;
-using Assets.Scripts.Inventory;
-using Assets.Scripts.Inventory.Scriptables;
-using Assets.Scripts.Movement;
+using Boundle.Core.Input_System;
+using Boundle.Core.InputSystem;
+using Boundle.Entities;
+using Boundle.Inventory;
+using Boundle.Inventory.Scriptables;
+using Boundle.Movement;
 using UnityEngine;
+using R3;
+using System;
 
-namespace Assets.Scripts.Ui.Inventory
+namespace Boundle.Ui.Inventory
 {
     public class ItemSway : MonoBehaviour
     {
+        private readonly CompositeDisposable disposables = new CompositeDisposable();
         [Header("References")]
         [SerializeField] private InventoryDataController inventory;
         [SerializeField] private PlayerMovementLogic movement;
@@ -53,9 +56,9 @@ namespace Assets.Scripts.Ui.Inventory
             initialPos = transform.localPosition;
             initialRot = transform.localRotation;
 
-            inventory.OnItemAdded += HandleItemChange;
-            inventory.OnItemRemoved += HandleItemChange;
-            inventory.OnItemSwitched += () => HandleItemChange(string.Empty);
+            inventory.OnItemAdded.Subscribe(HandleItemChange).AddTo(disposables);
+            inventory.OnItemRemoved.Subscribe(HandleItemChange).AddTo(disposables);
+            inventory.OnItemSwitched.Subscribe(_ => HandleItemChange(string.Empty)).AddTo(disposables);
 
             inited = true;
         }
@@ -111,19 +114,23 @@ namespace Assets.Scripts.Ui.Inventory
 
                 if (weapon != null)
                 {
-                    weapon.OnFire -= HandleRecoil;
-                    weapon.OnFire += HandleRecoil;
+                    // Disposed via CompositeDisposable
+                    weapon.OnFire.Subscribe(HandleRecoil).AddTo(disposables);
 
                     weapon.OnAimed -= () => OnAimed(true);
                     weapon.OnUnAimed -= () => OnAimed(false);
 
-                    weapon.OnAimed += () => OnAimed(true);
-                    weapon.OnUnAimed += () => OnAimed(false);
+                    weapon.OnAimed.Subscribe(_ => OnAimed(true)).AddTo(disposables);
+                    weapon.OnUnAimed.Subscribe(_ => OnAimed(false)).AddTo(disposables);
                 }
             }
         }
 
         private void HandleRecoil() => recoilOffset = savedRecoil;
         private void OnAimed(bool v) => aimed = v;
+        private void OnDestroy()
+        {
+            disposables.Dispose();
+        }
     }
 }

@@ -1,7 +1,7 @@
-﻿using Assets.Scripts.Entities;
+﻿using Boundle.Entities;
 using UnityEngine;
 
-namespace Assets.Scripts.Inventory.Scriptables
+namespace Boundle.Inventory.Scriptables
 {
     [CreateAssetMenu(fileName = "BaseWeaponData", menuName = "ScriptableObjects/Inventory/BaseWeaponData")]
     public class BaseWeaponData : BaseItemData

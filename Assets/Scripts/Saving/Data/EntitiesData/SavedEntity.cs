@@ -1,13 +1,13 @@
-using Assets.Scripts.Entities;
-using Assets.Scripts.Network;
-using Assets.Scripts.Saving.Data;
-using Assets.Scripts.Saving.Data.InventoryData;
-using Assets.Scripts.Saving.Data.LiquidsData;
-using Assets.Scripts.Saving.EffectsData;
+using Boundle.Entities;
+using Boundle.Network;
+using Boundle.Saving.Data;
+using Boundle.Saving.Data.InventoryData;
+using Boundle.Saving.Data.LiquidsData;
+using Boundle.Saving.EffectsData;
 using System;
 using System.Collections.Generic;
 
-namespace Assets.Scripts.Saving
+namespace Boundle.Saving
 {
     [Serializable]
     public class SavedEntity : SavedObject

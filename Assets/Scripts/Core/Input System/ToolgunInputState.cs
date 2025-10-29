@@ -1,6 +1,6 @@
 ﻿using UnityEngine;
 
-namespace Assets.Scripts.Core.Input_System
+namespace Boundle.Core.Input_System
 {
     public class ToolgunInputState : InputState
     {

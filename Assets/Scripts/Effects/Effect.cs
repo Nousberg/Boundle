@@ -3,7 +3,7 @@ using System;
 using System.Threading;
 using System.Threading.Tasks;
 
-namespace Assets.Scripts.Effects
+namespace Boundle.Effects
 {
     public abstract class Effect
     {

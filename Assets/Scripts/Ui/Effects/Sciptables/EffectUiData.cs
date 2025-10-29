@@ -1,6 +1,6 @@
 ﻿using UnityEngine;
 
-namespace Assets.Scripts.Ui.Effects.Sciptables
+namespace Boundle.Ui.Effects.Sciptables
 {
 
     [CreateAssetMenu(fileName = "EffectUiData", menuName = "ScriptableObjects/Ui/EffectUiData")]

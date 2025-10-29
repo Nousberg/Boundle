@@ -3,7 +3,7 @@ using System;
 using TMPro;
 using UnityEngine;
 
-namespace Assets.Scripts.Ui.Chat
+namespace Boundle.Ui.Chat
 {
     public class MessageUiData : MonoBehaviour
     {

@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-namespace Assets.Scripts.Core.InputSystem
+namespace Boundle.Core.InputSystem
 {
     public class InputHandler : MonoBehaviour
     {

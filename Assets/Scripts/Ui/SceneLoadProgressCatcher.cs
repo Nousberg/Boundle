@@ -1,9 +1,9 @@
-﻿using Assets.Scripts.Network;
+﻿using Boundle.Network;
 using Photon.Pun;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace Assets.Scripts.Ui
+namespace Boundle.Ui
 {
     [RequireComponent(typeof(MenuSwitcher))]
     public class SceneLoadProgressCatcher : MonoBehaviour

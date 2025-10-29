@@ -1,8 +1,8 @@
-﻿using Assets.Scripts.Core;
+﻿using Boundle.Core;
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace Assets.Scripts.Ui.Multiplayer
+namespace Boundle.Ui.Multiplayer
 {
     public class AlertManager : MonoBehaviour
     {

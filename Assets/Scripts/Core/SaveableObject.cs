@@ -1,6 +1,6 @@
 ﻿using UnityEngine;
 
-namespace Assets.Scripts.Core
+namespace Boundle.Core
 {
     public class SaveableObject : MonoBehaviour
     {

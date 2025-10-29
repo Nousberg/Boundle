@@ -1,7 +1,7 @@
-﻿using Assets.Scripts.Inventory;
+﻿using Boundle.Inventory;
 using UnityEngine;
 
-namespace Assets.Scripts.Effects
+namespace Boundle.Effects
 {
     public class Supression : WeaponDamageEffect
     {

@@ -5,7 +5,7 @@ using System.Text;
 using System.Threading.Tasks;
 using UnityEngine;
 
-namespace Assets.Scripts.Vehicles.Cars.Scriptables
+namespace Boundle.Vehicles.Cars.Scriptables
 {
     public class CarData : ScriptableObject
     {

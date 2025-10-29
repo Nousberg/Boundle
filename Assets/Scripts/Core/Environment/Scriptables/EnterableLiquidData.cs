@@ -1,7 +1,7 @@
 ﻿using System.Collections.Generic;
 using UnityEngine;
 
-namespace Assets.Scripts.Core.Environment.Scriptables
+namespace Boundle.Core.Environment.Scriptables
 {
     [CreateAssetMenu(fileName = "LiquidData", menuName = "ScriptableObjects/Triggerable/LiquidData")]
     public class EnterableLiquidData : ScriptableObject

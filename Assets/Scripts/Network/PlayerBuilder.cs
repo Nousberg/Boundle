@@ -2,7 +2,7 @@
 using TMPro;
 using UnityEngine;
 
-namespace Assets.Scripts.Network
+namespace Boundle.Network
 {
     public class PlayerBuilder : MonoBehaviour
     {

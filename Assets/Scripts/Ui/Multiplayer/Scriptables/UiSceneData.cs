@@ -1,6 +1,6 @@
 ﻿using UnityEngine;
 
-namespace Assets.Scripts.Ui.Multiplayer.Scriptables
+namespace Boundle.Ui.Multiplayer.Scriptables
 {
     [CreateAssetMenu(fileName = "Scene", menuName = "ScriptableObjects/Ui/Multiplayer/Scene")]
     public class UiSceneData : ScriptableObject

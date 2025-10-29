@@ -1,9 +1,9 @@
 ﻿using System.IO;
 using System.Net.Http;
-using System.Collections;
-using Assets.Scripts.Network;
+using Boundle.Network;
 using HtmlAgilityPack;
 using UnityEngine;
+using Cysharp.Threading.Tasks;
 
 public class ImgurBannerDownloader : BannerDownloader
 {
@@ -15,7 +15,7 @@ public class ImgurBannerDownloader : BannerDownloader
         {
             var pageTask = client.GetStringAsync(pageUrl);
             while (!pageTask.IsCompleted)
-                yield return null;
+                await UniTask.Yield(cancellationToken);
 
             string pageContent = pageTask.Result;
             HtmlDocument doc = new HtmlDocument();
@@ -27,7 +27,7 @@ public class ImgurBannerDownloader : BannerDownloader
             {
                 var imageTask = client.GetByteArrayAsync(imageUrl);
                 while (!imageTask.IsCompleted)
-                    yield return null;
+                    await UniTask.Yield(cancellationToken);
 
                 byte[] imageBytes = imageTask.Result;
                 string savePath = Path.Combine(Application.persistentDataPath, "Servers/banner.png");

@@ -1,5 +1,8 @@
 {
   "dependencies": {
+    "com.cysharp.r3": "1.2.15",
+    "com.cysharp.unitask": "2.5.4",
+    "com.hadashikick.vcontainer": "1.15.4",
     "com.unity.cinemachine": "2.10.0",
     "com.unity.collab-proxy": "2.5.2",
     "com.unity.device-simulator.devices": "1.0.0",

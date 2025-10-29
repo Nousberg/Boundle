@@ -1,8 +1,8 @@
 using UnityEngine;
 using Photon.Pun;
-using Assets.Scripts.Inventory;
+using Boundle.Inventory;
 
-namespace Assets.Scripts.PunUtils
+namespace Boundle.PunUtils
 {
     [RequireComponent(typeof(DroppedItem))]
     public class PhotonItemDataView : MonoBehaviourPun, IPunObservable

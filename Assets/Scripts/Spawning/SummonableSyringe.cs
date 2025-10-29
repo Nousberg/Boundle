@@ -1,9 +1,9 @@
-﻿using Assets.Scripts.Entities.Liquids;
+﻿using Boundle.Entities.Liquids;
 using Photon.Pun;
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace Assets.Scripts.Spawning
+namespace Boundle.Spawning
 {
     [RequireComponent(typeof(LiquidContainer))]
     [RequireComponent(typeof(PhotonView))]

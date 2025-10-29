@@ -1,8 +1,8 @@
 ﻿using UnityEngine;
-using Assets.Scripts.Ui.Player;
-using Assets.Scripts.Ui.Crosshair;
+using Boundle.Ui.Player;
+using Boundle.Ui.Crosshair;
 
-namespace Assets.Scripts.Inventory.Scriptables
+namespace Boundle.Inventory.Scriptables
 {
     [CreateAssetMenu(fileName = "BaseItemData", menuName = "ScriptableObjects/Inventory/BaseItemData")]
     public class BaseItemData : ScriptableObject

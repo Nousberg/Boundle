@@ -1,13 +1,15 @@
-﻿using Assets.Scripts.Core.Input_System;
-using Assets.Scripts.Core.InputSystem;
-using Assets.Scripts.Inventory.DynamicData;
-using Assets.Scripts.Saving.Data.InventoryData;
+using Boundle.Core.Input_System;
+using Boundle.Core.InputSystem;
+using Boundle.Inventory.DynamicData;
+using Boundle.Saving.Data.InventoryData;
 using Newtonsoft.Json;
 using Photon.Pun;
+using R3;
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace Assets.Scripts.Inventory.View
+namespace Boundle.Inventory.View
 {
     [RequireComponent(typeof(InventoryDataController))]
     public class PlayerInventoryController : MonoBehaviour
@@ -22,18 +24,19 @@ namespace Assets.Scripts.Inventory.View
         private PhotonView view => GetComponent<PhotonView>();
 
         private InputState inputSource;
+        private readonly CompositeDisposable disposables = new CompositeDisposable();
 
         public void Init(InputState inputSource)
         {
             this.inputSource = inputSource;
 
-            inputSource.InputRecieved += Equip;
-            inputSource.InputRecieved += Drop;
+            inputSource.InputReceived.Subscribe(Equip).AddTo(disposables);
+            inputSource.InputReceived.Subscribe(Drop).AddTo(disposables);
 
-            inventory.OnItemSwitched += () => ShowCurrentItem(string.Empty);
-            inventory.OnItemAdded += ShowCurrentItem;
-            inventory.OnItemRemoved += ShowCurrentItem;
-            inventory.OnClear += NativeDrop;
+            inventory.OnItemSwitched.Subscribe(_ => ShowCurrentItem(string.Empty)).AddTo(disposables);
+            inventory.OnItemAdded.Subscribe(ShowCurrentItem).AddTo(disposables);
+            inventory.OnItemRemoved.Subscribe(ShowCurrentItem).AddTo(disposables);
+            inventory.OnClear.Subscribe(NativeDrop).AddTo(disposables);
         }
         private void Equip(InputHandler.InputBind bind)
         {
@@ -141,6 +144,11 @@ namespace Assets.Scripts.Inventory.View
             inventory.AllInGameItems
                 .Find(n => n.BaseData.Id == inventory.GetItems[inventory.CurrentItemIndex].data.Id)
                 .gameObject.SetActive(true);
+        }
+
+        private void OnDestroy()
+        {
+            disposables.Dispose();
         }
     }
 }

@@ -1,13 +1,13 @@
 ﻿using System;
 using System.Collections.Generic;
-using Assets.Scripts.Core.Input_System;
-using Assets.Scripts.Core.InputSystem;
-using Assets.Scripts.Effects;
-using Assets.Scripts.Network;
+using Boundle.Core.Input_System;
+using Boundle.Core.InputSystem;
+using Boundle.Effects;
+using Boundle.Network;
 using Photon.Pun;
 using UnityEngine;
 
-namespace Assets.Scripts.Inventory
+namespace Boundle.Inventory
 {
     internal class MeleeDataController : WeaponDataController
     {

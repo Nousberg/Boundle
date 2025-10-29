@@ -1,7 +1,7 @@
-﻿using Assets.Scripts.Effects;
+﻿using Boundle.Effects;
 using UnityEngine.UI;
 
-namespace Assets.Scripts.Ui.Effects
+namespace Boundle.Ui.Effects
 {
     public class DynamicEffectUiData
     {

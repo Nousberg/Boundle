@@ -2,9 +2,9 @@ using Cysharp.Threading.Tasks;
 using Photon.Pun;
 using System.Collections.Generic;
 using UnityEngine;
-using Assets.Scripts.Saving;
+using Boundle.Saving;
 
-namespace Assets.Scripts.Network
+namespace Boundle.Network
 {
     [RequireComponent(typeof(PhotonView))]
     public class PacketSender : MonoBehaviour

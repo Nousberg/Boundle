@@ -1,12 +1,12 @@
-using Assets.Scripts.Core.Environment.Scriptables;
-using Assets.Scripts.Core.Sound;
-using Assets.Scripts.Effects;
-using Assets.Scripts.Entities;
-using Assets.Scripts.Movement;
+using Boundle.Core.Environment.Scriptables;
+using Boundle.Core.Sound;
+using Boundle.Effects;
+using Boundle.Entities;
+using Boundle.Movement;
 using Photon.Pun;
 using UnityEngine;
 
-namespace Assets.Scripts.Core.Environment
+namespace Boundle.Core.Environment
 {
     public class EnterableLiquid : MonoBehaviour
     {
