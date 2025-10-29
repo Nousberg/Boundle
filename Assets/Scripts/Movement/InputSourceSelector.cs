@@ -1,7 +1,7 @@
-using Assets.Scripts.Core.InputSystem;
+using Boundle.Core.InputSystem;
 using UnityEngine;
 
-namespace Assets.Scripts.Movement
+namespace Boundle.Movement
 {
     public class InputSourceSelector : MonoBehaviour
     {

@@ -1,9 +1,9 @@
-﻿using Assets.Scripts.Entities;
+﻿using Boundle.Entities;
 using Photon.Pun;
 using System;
 using System.Collections.Generic;
 
-namespace Assets.Scripts.Network.Chat.Commands
+namespace Boundle.Network.Chat.Commands
 {
     public class DamageCommand : Command
     {

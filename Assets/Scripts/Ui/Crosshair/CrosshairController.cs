@@ -1,6 +1,6 @@
-﻿using Assets.Scripts.Entities;
-using Assets.Scripts.Inventory;
-using Assets.Scripts.Movement;
+﻿using Boundle.Entities;
+using Boundle.Inventory;
+using Boundle.Movement;
 using DG.Tweening;
 using Photon.Pun;
 using System;
@@ -8,12 +8,14 @@ using System.Collections.Generic;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
-using Assets.Scripts.Inventory.Scriptables;
+using Boundle.Inventory.Scriptables;
+using R3;
 
-namespace Assets.Scripts.Ui.Crosshair
+namespace Boundle.Ui.Crosshair
 {
     public class CrosshairController : MonoBehaviour
     {
+        private readonly CompositeDisposable disposables = new CompositeDisposable();
         [Header("References")]
         [SerializeField] private List<CrosshairDataContainer> crosshairs = new List<CrosshairDataContainer>();
 
@@ -52,7 +54,7 @@ namespace Assets.Scripts.Ui.Crosshair
             this.movement = movement;
             this.player = player;
 
-            inventory.OnItemSwitched += ChangeCurrentCrosshairByItem;
+            inventory.OnItemSwitched.Subscribe(ChangeCurrentCrosshairByItem).AddTo(disposables);
             inventory.OnItemAdded += (n) => LinkCrosshairToItems();
             inventory.OnItemRemoved += (n) => LinkCrosshairToItems();
 
@@ -68,7 +70,7 @@ namespace Assets.Scripts.Ui.Crosshair
                 {
                     BaseWeaponData wData = weapon.BaseData as BaseWeaponData;
                     weapon.OnFire -= () => recoilOffset = wData.Recoil;
-                    weapon.OnFire += () => recoilOffset = wData.Recoil;
+                    weapon.OnFire.Subscribe(_ => recoilOffset = wData.Recoil).AddTo(disposables);
                 }
             }
         }
@@ -109,6 +111,10 @@ namespace Assets.Scripts.Ui.Crosshair
             Dot,
             None,
             Unassigned
+        }
+        private void OnDestroy()
+        {
+            disposables.Dispose();
         }
     }
 }

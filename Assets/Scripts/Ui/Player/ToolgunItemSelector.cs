@@ -1,4 +1,4 @@
-﻿using Assets.Scripts.Inventory;
+﻿using Boundle.Inventory;
 using Photon.Pun.Demo.Cockpit.Forms;
 using System;
 using System.Collections.Generic;
@@ -7,7 +7,7 @@ using System.Text;
 using System.Threading.Tasks;
 using UnityEngine;
 
-namespace Assets.Scripts.Ui.Player
+namespace Boundle.Ui.Player
 {
     public class ToolgunItemSelector : MonoBehaviour
     {

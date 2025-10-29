@@ -1,9 +1,9 @@
-﻿using Assets.Scripts.Ui.Chat;
+﻿using Boundle.Ui.Chat;
 using Photon.Pun;
 using System;
 using System.Collections.Generic;
 
-namespace Assets.Scripts.Network.Chat.Commands
+namespace Boundle.Network.Chat.Commands
 {
     public class RawtextCommand : Command
     {

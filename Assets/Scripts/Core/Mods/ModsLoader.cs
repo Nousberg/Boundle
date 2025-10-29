@@ -3,9 +3,9 @@ using System.IO;
 using System.IO.Compression;
 using System;
 using System.Collections.Generic;
-using Assets.Scripts.Ui.Multiplayer;
+using Boundle.Ui.Multiplayer;
 
-namespace Assets.Scripts.Core.Mods
+namespace Boundle.Core.Mods
 {
     public class ModsLoader : MonoBehaviour
     {

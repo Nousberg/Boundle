@@ -1,7 +1,7 @@
-﻿using Assets.Scripts.Core.InputSystem;
+﻿using Boundle.Core.InputSystem;
 using UnityEngine;
 using UnityEngine.UI;
-namespace Assets.Scripts.Ui.Player
+namespace Boundle.Ui.Player
 {
     public class TouchscreenJoystick : MonoBehaviour
     {

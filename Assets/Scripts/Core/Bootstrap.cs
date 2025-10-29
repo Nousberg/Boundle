@@ -1,30 +1,30 @@
-﻿using Assets.Scripts.Core.Environment;
-using Assets.Scripts.Core.Input_System;
-using Assets.Scripts.Core.InputSystem;
-using Assets.Scripts.Effects;
-using Assets.Scripts.Entities;
-using Assets.Scripts.Entities.Abilities;
-using Assets.Scripts.Inventory;
-using Assets.Scripts.Movement;
-using Assets.Scripts.Network;
-using Assets.Scripts.Network.Chat;
-using Assets.Scripts.Spawning;
-using Assets.Scripts.Ui;
-using Assets.Scripts.Ui.Chat;
-using Assets.Scripts.Ui.Core;
-using Assets.Scripts.Ui.Crosshair;
-using Assets.Scripts.Ui.Effects;
-using Assets.Scripts.Ui.Multiplayer;
-using Assets.Scripts.Ui.Player;
+using Boundle.Core.Environment;
+using Boundle.Core.Input_System;
+using Boundle.Core.InputSystem;
+using Boundle.Effects;
+using Boundle.Entities;
+using Boundle.Entities.Abilities;
+using Boundle.Inventory;
+using Boundle.Movement;
+using Boundle.Network;
+using Boundle.Network.Chat;
+using Boundle.Spawning;
+using Boundle.Ui;
+using Boundle.Ui.Chat;
+using Boundle.Ui.Core;
+using Boundle.Ui.Crosshair;
+using Boundle.Ui.Effects;
+using Boundle.Ui.Multiplayer;
+using Boundle.Ui.Player;
+using Cysharp.Threading.Tasks;
 using DG.Tweening;
 using Photon.Pun;
 using System;
-using System.Collections;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace Assets.Scripts.Core
+namespace Boundle.Core
 {
     public class Bootstrap : MonoBehaviour
     {
@@ -57,7 +57,12 @@ namespace Assets.Scripts.Core
         [SerializeField] private Summonables summoner;
         [SerializeField] private SceneData sceneData;
 
-        private IEnumerator Start()
+        private async void Start()
+        {
+            await InitializeAsync(this.GetCancellationTokenOnDestroy());
+        }
+
+        private async UniTask InitializeAsync(System.Threading.CancellationToken cancellationToken)
         {
             input.Init();
             inputMachine.Init();
@@ -84,7 +89,7 @@ namespace Assets.Scripts.Core
             tabGraphics.onClick.AddListener(() => windows.Open(4, 4));
             tabAudio.onClick.AddListener(() => windows.Open(5, 5));
 
-            yield return new WaitUntil(() => PhotonNetwork.InRoom);
+            await UniTask.WaitUntil(() => PhotonNetwork.InRoom, cancellationToken: cancellationToken);
 
             ExitGames.Client.Photon.Hashtable playerProperties = new ExitGames.Client.Photon.Hashtable();
 

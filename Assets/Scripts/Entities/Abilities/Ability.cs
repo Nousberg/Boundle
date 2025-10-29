@@ -1,11 +1,13 @@
-﻿using Assets.Scripts.Core.Input_System;
-using Assets.Scripts.Core.InputSystem;
-using Assets.Scripts.Entities.Abilities.Scriptables;
+using Boundle.Core.Input_System;
+using Boundle.Core.InputSystem;
+using Boundle.Entities.Abilities.Scriptables;
+using Cysharp.Threading.Tasks;
 using Photon.Pun;
-using System.Collections;
+using R3;
+using System;
 using UnityEngine;
 
-namespace Assets.Scripts.Entities.Abilities
+namespace Boundle.Entities.Abilities
 {
     public abstract class Ability : MonoBehaviour
     {
@@ -15,6 +17,8 @@ namespace Assets.Scripts.Entities.Abilities
 
         private bool toggled;
         private InputState inputSource;
+        private readonly CompositeDisposable disposables = new CompositeDisposable();
+        private IDisposable activatorDisposable;
 
         private void IfToggled(InputHandler.InputBind bind)
         {
@@ -23,7 +27,7 @@ namespace Assets.Scripts.Entities.Abilities
                 toggled = !toggled;
 
                 if (toggled)
-                    StartCoroutine(nameof(AbilityActivator));
+                    AbilityActivatorAsync(this.GetCancellationTokenOnDestroy()).Forget();
                 if (!toggled)
                     OnDeactivate();
             }
@@ -35,31 +39,31 @@ namespace Assets.Scripts.Entities.Abilities
         public void Init(InputState inputSource)
         {
             this.inputSource = inputSource;
-            inputSource.InputRecieved += IfToggled;
+            inputSource.InputReceived.Subscribe(IfToggled).AddTo(disposables);
             OnInit();
         }
 
         public void Activate()
         {
             toggled = true;
-            StartCoroutine(nameof(AbilityActivator));
+            AbilityActivatorAsync(this.GetCancellationTokenOnDestroy()).Forget();
         }
 
         public void Deactivate()
         {
             toggled = false;
-            StopCoroutine(nameof(AbilityActivator));
+            activatorDisposable?.Dispose();
             OnDeactivate();
         }
 
-        private IEnumerator AbilityActivator()
+        private async UniTask AbilityActivatorAsync(System.Threading.CancellationToken cancellationToken)
         {
-            yield return new WaitForSeconds(data.StartDelay);
+            await UniTask.Delay(TimeSpan.FromSeconds(data.StartDelay), cancellationToken: cancellationToken);
             ToggleAbility();
 
             if (data.Duration != float.PositiveInfinity)
             {
-                yield return new WaitForSeconds(data.Duration);
+                await UniTask.Delay(TimeSpan.FromSeconds(data.Duration), cancellationToken: cancellationToken);
                 OnDeactivate();
             }
         }
@@ -71,7 +75,8 @@ namespace Assets.Scripts.Entities.Abilities
 
         private void OnDestroy()
         {
-            inputSource.InputRecieved -= IfToggled;
+            disposables.Dispose();
+            activatorDisposable?.Dispose();
         }
     }
 }

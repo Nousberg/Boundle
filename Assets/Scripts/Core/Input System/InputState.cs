@@ -1,9 +1,9 @@
-﻿using Assets.Scripts.Core.InputSystem;
-using System;
+using Boundle.Core.InputSystem;
+using R3;
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace Assets.Scripts.Core.Input_System
+namespace Boundle.Core.Input_System
 {
     public abstract class InputState
     {
@@ -11,10 +11,19 @@ namespace Assets.Scripts.Core.Input_System
         public Dictionary<InputHandler.InputBind, bool> BoolBinds = new Dictionary<InputHandler.InputBind, bool>();
         public Dictionary<InputHandler.InputBind, Vector2> VectorBinds = new Dictionary<InputHandler.InputBind, Vector2>();
 
-        public event Action<InputHandler.InputBind> InputRecieved;
-        public event Action<InputHandler.InputBind> InputCanceled;
+        private readonly Subject<InputHandler.InputBind> inputReceived = new Subject<InputHandler.InputBind>();
+        private readonly Subject<InputHandler.InputBind> inputCanceled = new Subject<InputHandler.InputBind>();
 
-        public void ToggleInputCancelEvent(InputHandler.InputBind type) => InputCanceled?.Invoke(type);
-        public void ToggleInputEvent(InputHandler.InputBind type) => InputRecieved?.Invoke(type);
+        public Observable<InputHandler.InputBind> InputReceived => inputReceived;
+        public Observable<InputHandler.InputBind> InputCanceled => inputCanceled;
+
+        public void ToggleInputCancelEvent(InputHandler.InputBind type) => inputCanceled.OnNext(type);
+        public void ToggleInputEvent(InputHandler.InputBind type) => inputReceived.OnNext(type);
+
+        public virtual void Dispose()
+        {
+            inputReceived.Dispose();
+            inputCanceled.Dispose();
+        }
     }
 }

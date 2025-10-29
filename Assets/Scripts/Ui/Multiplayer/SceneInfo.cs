@@ -1,8 +1,8 @@
-﻿using Assets.Scripts.Ui.Multiplayer.Scriptables;
+﻿using Boundle.Ui.Multiplayer.Scriptables;
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace Assets.Scripts.Ui.Multiplayer
+namespace Boundle.Ui.Multiplayer
 {
     public class SceneInfo : MonoBehaviour
     {

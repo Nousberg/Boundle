@@ -1,18 +1,19 @@
-using Assets.Scripts.Effects;
-using Assets.Scripts.Effects.Movement;
-using Assets.Scripts.Inventory.DynamicData;
-using Assets.Scripts.Inventory.Scriptables;
-using Assets.Scripts.Movement;
+using Boundle.Effects;
+using Boundle.Effects.Movement;
+using Boundle.Inventory.DynamicData;
+using Boundle.Inventory.Scriptables;
+using Boundle.Movement;
 using Photon.Pun;
 using System;
 using Newtonsoft.Json;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
-using Assets.Scripts.Saving.Data.InventoryData;
-using Assets.Scripts.Network;
+using Boundle.Saving.Data.InventoryData;
+using Boundle.Network;
+using R3;
 
-namespace Assets.Scripts.Inventory
+namespace Boundle.Inventory
 {
     public class InventoryDataController : MonoBehaviourPun, IPunObservable
     {
@@ -25,10 +26,14 @@ namespace Assets.Scripts.Inventory
         [field: SerializeField] public List<ItemDataController> DefaultItems { get; private set; } = new List<ItemDataController>();
         [field: Min(0f)][field: SerializeField] public float MaxInventoryWeight { get; private set; }
 
-        public event Action OnItemSwitched;
-        public event Action<int> OnClear;
-        public event Action<string> OnItemAdded;
-        public event Action<string> OnItemRemoved;
+        private readonly Subject<Unit> onItemSwitchedSubject = new Subject<Unit>();
+        public Observable<Unit> OnItemSwitched => onItemSwitchedSubject;
+        private readonly Subject<int> onClearSubject = new Subject<int>();
+        public Observable<int> OnClear => onClearSubject;
+        private readonly Subject<string> onItemAddedSubject = new Subject<string>();
+        public Observable<string> OnItemAdded => onItemAddedSubject;
+        private readonly Subject<string> onItemRemovedSubject = new Subject<string>();
+        public Observable<string> OnItemRemoved => onItemRemovedSubject;
 
         public int CurrentItemIndex { get; private set; }
 
@@ -69,7 +74,7 @@ namespace Assets.Scripts.Inventory
             AllInGameItems.Find(n => n.BaseData.Id == aviableItems[index].data.Id).InjectData(aviableItems[index]);
 
             CurrentItemIndex = index;
-            OnItemSwitched?.Invoke();
+            onItemSwitchedSubject.OnNext();
 
             ApplySlowDown();
         }
@@ -90,14 +95,14 @@ namespace Assets.Scripts.Inventory
 
                     view.RPC(nameof(RPC_AddItem), view.Owner, JsonConvert.SerializeObject(sWeapon));
                     AfterInventoryChange();
-                    OnItemAdded?.Invoke(item.data.name);
+                    onItemAddedSubject.OnNext();
                     return true;
                 }
 
                 SavedItem sItem = new SavedItem(item.data.Id, new Dictionary<string, float>(), new Dictionary<string, int>(), -1);
                 view.RPC(nameof(RPC_AddItem), view.Owner, JsonConvert.SerializeObject(sItem));
                 AfterInventoryChange();
-                OnItemAdded?.Invoke(item.data.name);
+                onItemAddedSubject.OnNext();
                 return true;
             }
 
@@ -111,7 +116,7 @@ namespace Assets.Scripts.Inventory
             {
                 view.RPC(nameof(RPC_AddItemByIndex), view.Owner, id);
                 AfterInventoryChange();
-                OnItemAdded?.Invoke(reference.BaseData.name);
+                onItemAddedSubject.OnNext();
                 return true;
             }
             return false;
@@ -125,7 +130,7 @@ namespace Assets.Scripts.Inventory
 
             view.RPC(nameof(RPC_RemoveItem), view.Owner, index);
             AfterInventoryChange();
-            OnItemRemoved?.Invoke(itemName);
+            onItemRemovedSubject.OnNext();
             return true;
         }
         public void Clear()
@@ -133,7 +138,7 @@ namespace Assets.Scripts.Inventory
             foreach (var item in GetItems)
                 if (item.data.Dropable)
                 {
-                    OnClear?.Invoke(aviableItems.IndexOf(item));
+                    onClearSubject.OnNext());
                     aviableItems.Remove(item);
                 }
 
@@ -256,5 +261,13 @@ namespace Assets.Scripts.Inventory
         }
 
         private void AfterInventoryChange() => SwitchItem(aviableItems.Count - 1);
+
+        private void OnDestroy()
+        {
+            onItemSwitchedSubject.Dispose();
+            onClearSubject.Dispose();
+            onItemAddedSubject.Dispose();
+            onItemRemovedSubject.Dispose();
+        }
     }
 }

@@ -1,8 +1,8 @@
-﻿using Assets.Scripts.Movement.Scriptables;
-using Assets.Scripts.Movement.Interfaces;
+﻿using Boundle.Movement.Scriptables;
+using Boundle.Movement.Interfaces;
 using UnityEngine;
 
-namespace Assets.Scripts.Movement
+namespace Boundle.Movement
 {
     public abstract class MovementController : MonoBehaviour, IFlyable
     {

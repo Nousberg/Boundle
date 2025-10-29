@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 
-namespace Assets.Scripts.Entities.Liquids
+namespace Boundle.Entities.Liquids
 {
     [RequireComponent(typeof(PhotonView))]
     public class LiquidContainer : MonoBehaviourPun

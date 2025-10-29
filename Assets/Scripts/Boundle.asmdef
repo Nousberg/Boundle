@@ -1,0 +1,27 @@
+{
+    "name": "Boundle",
+    "rootNamespace": "Boundle",
+    "references": [
+        "PhotonUnityNetworking",
+        "PhotonRealtime",
+        "UniTask",
+        "VContainer",
+        "R3",
+        "Unity.TextMeshPro",
+        "Unity.InputSystem",
+        "Unity.RenderPipelines.Universal.Runtime",
+        "Unity.Postprocessing.Runtime",
+        "Newtonsoft.Json",
+        "DOTween",
+        "Cinemachine"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

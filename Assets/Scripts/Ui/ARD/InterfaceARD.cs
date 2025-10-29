@@ -3,7 +3,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace Assets.Scripts.Ui.ARD
+namespace Boundle.Ui.ARD
 {
     public class InterfaceARD : MonoBehaviour
     {

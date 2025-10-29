@@ -1,13 +1,13 @@
-﻿using Assets.Scripts.Network;
+using Boundle.Network;
+using Cysharp.Threading.Tasks;
 using Photon.Pun;
 using System;
-using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace Assets.Scripts.Core.Environment
+namespace Boundle.Core.Environment
 {
     public class EnvironmentManager : MonoBehaviour
     {
@@ -33,7 +33,7 @@ namespace Assets.Scripts.Core.Environment
 
         private List<FogData> fogs = new List<FogData>();
 
-        public void Start() => StartCoroutine(EnvironmentNetworkUpdater());
+        public void Start() => EnvironmentNetworkUpdaterAsync(this.GetCancellationTokenOnDestroy()).Forget();
 
         private void Update()
         {
@@ -53,9 +53,10 @@ namespace Assets.Scripts.Core.Environment
                 SetAmbient(DayTime);
             }
         }
-        private IEnumerator EnvironmentNetworkUpdater()
+
+        private async UniTask EnvironmentNetworkUpdaterAsync(System.Threading.CancellationToken cancellationToken)
         {
-            while (true)
+            while (!cancellationToken.IsCancellationRequested)
             {
                 if (PhotonNetwork.IsMasterClient)
                 {
@@ -66,7 +67,7 @@ namespace Assets.Scripts.Core.Environment
                 
                     PhotonNetwork.CurrentRoom.SetCustomProperties(properties);
                 }
-                yield return new WaitForSeconds(environmentNetworkUpdateDelay);
+                await UniTask.Delay(System.TimeSpan.FromSeconds(environmentNetworkUpdateDelay), cancellationToken: cancellationToken);
             }
         }
         private void SetAmbient(float _dayTime)

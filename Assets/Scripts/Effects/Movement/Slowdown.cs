@@ -1,8 +1,8 @@
-﻿using Assets.Scripts.Movement;
-using Assets.Scripts.Movement.Scriptables;
+﻿using Boundle.Movement;
+using Boundle.Movement.Scriptables;
 using UnityEngine;
 
-namespace Assets.Scripts.Effects.Movement
+namespace Boundle.Effects.Movement
 {
     public class Slowdown : MovementEffect
     {

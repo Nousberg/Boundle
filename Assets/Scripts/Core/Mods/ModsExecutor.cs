@@ -2,7 +2,7 @@
 using Photon.Pun;
 using UnityEngine;
 
-namespace Assets.Scripts.Core.Mods
+namespace Boundle.Core.Mods
 {
     [RequireComponent(typeof(ModsLoader))]
     [RequireComponent(typeof(SceneApi))]

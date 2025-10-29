@@ -1,14 +1,16 @@
-﻿using Assets.Scripts.Core.Input_System;
-using Assets.Scripts.Core.InputSystem;
+﻿using Boundle.Core.Input_System;
+using Boundle.Core.InputSystem;
 using Photon.Pun;
 using UnityEngine;
-using Assets.Scripts.Network;
+using Boundle.Network;
 using System;
+using R3;
 
-namespace Assets.Scripts.Inventory
+namespace Boundle.Inventory
 {
     public class ShotgunDataController : WeaponDataController
     {
+        private readonly CompositeDisposable disposables = new CompositeDisposable();
         [SerializeField] private Transform raycastPos;
 
         private InputState inputSource;
@@ -121,13 +123,17 @@ namespace Assets.Scripts.Inventory
             if (weaponData != null)
                 weaponData.reloadTime = 0f;
 
-            inputSource.InputRecieved -= OnBindToggle;
-            inputSource.InputCanceled -= OnBindCancel;
+            // Disposed via CompositeDisposable
+            // Disposed via CompositeDisposable
         }
         private void OnEnable()
         {
-            inputSource.InputRecieved += OnBindToggle;
-            inputSource.InputCanceled += OnBindCancel;
+            inputSource.InputReceived.Subscribe(OnBindToggle).AddTo(disposables);
+            inputSource.InputCanceled.Subscribe(OnBindCancel).AddTo(disposables);
+        }
+        private void OnDestroy()
+        {
+            disposables.Dispose();
         }
     }
 }

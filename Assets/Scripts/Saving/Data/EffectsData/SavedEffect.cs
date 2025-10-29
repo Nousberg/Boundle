@@ -1,7 +1,7 @@
-﻿using Assets.Scripts.Saving.Data;
+﻿using Boundle.Saving.Data;
 using System;
 
-namespace Assets.Scripts.Saving.EffectsData
+namespace Boundle.Saving.EffectsData
 {
     [Serializable]
     public class SavedEffect : SavedElement

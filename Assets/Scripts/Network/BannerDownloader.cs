@@ -1,7 +1,7 @@
 ﻿using System;
 using UnityEngine;
 
-namespace Assets.Scripts.Network
+namespace Boundle.Network
 {
     public abstract class BannerDownloader : MonoBehaviour
     {

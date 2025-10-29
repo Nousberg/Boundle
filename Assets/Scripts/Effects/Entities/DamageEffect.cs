@@ -1,6 +1,6 @@
-﻿using Assets.Scripts.Entities;
+﻿using Boundle.Entities;
 
-namespace Assets.Scripts.Effects
+namespace Boundle.Effects
 {
     public abstract class DamageEffect : Effect
     {

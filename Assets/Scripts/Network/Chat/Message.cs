@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace Assets.Scripts.Network.Chat
+namespace Boundle.Network.Chat
 {
     [Serializable]
     public class Message

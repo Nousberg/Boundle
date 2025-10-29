@@ -2,7 +2,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace Assets.Scripts.Ui.Player
+namespace Boundle.Ui.Player
 {
     public class SpawnableElement : MonoBehaviour
     {

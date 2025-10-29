@@ -1,12 +1,12 @@
-using Assets.Scripts.Core.Input_System;
-using Assets.Scripts.Core.InputSystem;
-using Assets.Scripts.Entities;
-using Assets.Scripts.Ui.Player;
+using Boundle.Core.Input_System;
+using Boundle.Core.InputSystem;
+using Boundle.Entities;
+using Boundle.Ui.Player;
 using Photon.Pun;
 using System;
 using UnityEngine;
 
-namespace Assets.Scripts.Movement
+namespace Boundle.Movement
 {
     [RequireComponent(typeof(Entity))]
     [RequireComponent(typeof(Rigidbody))]

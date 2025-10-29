@@ -1,7 +1,7 @@
-﻿using Assets.Scripts.Saving.Data;
+﻿using Boundle.Saving.Data;
 using System;
 
-namespace Assets.Scripts.Saving
+namespace Boundle.Saving
 {
     [Serializable]
     public class SavedGame

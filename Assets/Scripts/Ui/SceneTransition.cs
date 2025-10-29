@@ -3,7 +3,7 @@ using Photon.Pun;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace Assets.Scripts.Ui
+namespace Boundle.Ui
 {
     public class SceneTransition : MonoBehaviour
     {

@@ -1,28 +1,28 @@
-﻿using Assets.Scripts.Core.Environment;
-using Assets.Scripts.Effects;
-using Assets.Scripts.Entities;
-using Assets.Scripts.Entities.Liquids;
-using Assets.Scripts.Inventory;
-using Assets.Scripts.Inventory.DynamicData;
-using Assets.Scripts.Network;
-using Assets.Scripts.Saving.Data;
-using Assets.Scripts.Saving.Data.InventoryData;
-using Assets.Scripts.Saving.Data.LiquidsData;
+﻿using Boundle.Core.Environment;
+using Boundle.Effects;
+using Boundle.Entities;
+using Boundle.Entities.Liquids;
+using Boundle.Inventory;
+using Boundle.Inventory.DynamicData;
+using Boundle.Network;
+using Boundle.Saving.Data;
+using Boundle.Saving.Data.InventoryData;
+using Boundle.Saving.Data.LiquidsData;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using UnityEngine;
 using Newtonsoft.Json;
-using Assets.Scripts.Core;
-using Assets.Scripts.Movement;
+using Boundle.Core;
+using Boundle.Movement;
 using Photon.Pun;
 using System.Reflection;
 using System;
-using Assets.Scripts.Spawning;
+using Boundle.Spawning;
 using Unity.VisualScripting;
-using Assets.Scripts.Saving.EffectsData;
+using Boundle.Saving.EffectsData;
 
-namespace Assets.Scripts.Saving
+namespace Boundle.Saving
 {
     [RequireComponent(typeof(Summonables))]
     public class GameSaveProvider : MonoBehaviour

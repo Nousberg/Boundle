@@ -1,6 +1,6 @@
-﻿using Assets.Scripts.Inventory.Scriptables;
+﻿using Boundle.Inventory.Scriptables;
 
-namespace Assets.Scripts.Inventory.DynamicData
+namespace Boundle.Inventory.DynamicData
 {
     public class DynamicItemData
     {

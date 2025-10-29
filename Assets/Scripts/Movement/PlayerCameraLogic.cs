@@ -1,21 +1,24 @@
-﻿using Assets.Scripts.Core.Input_System;
-using Assets.Scripts.Core.InputSystem;
-using Assets.Scripts.Entities;
-using Assets.Scripts.Inventory;
-using Assets.Scripts.Inventory.Scriptables;
-using Assets.Scripts.Inventory.View;
-using Assets.Scripts.Ui.Player;
+﻿using Boundle.Core.Input_System;
+using Boundle.Core.InputSystem;
+using Boundle.Entities;
+using Boundle.Inventory;
+using Boundle.Inventory.Scriptables;
+using Boundle.Inventory.View;
+using Boundle.Ui.Player;
 using Photon.Pun;
-using System.Collections;
 using UnityEngine;
+using Cysharp.Threading.Tasks;
+using R3;
+using System;
 
-namespace Assets.Scripts.Movement
+namespace Boundle.Movement
 {
     [RequireComponent(typeof(Rigidbody))]
     [RequireComponent(typeof(InventoryDataController))]
     [RequireComponent(typeof(PlayerMovementLogic))]
     public class PlayerCameraLogic : MonoBehaviour
     {
+        private readonly CompositeDisposable disposables = new CompositeDisposable();
         [field: Header("References")]
         [SerializeField] private Camera cam;
 
@@ -82,9 +85,9 @@ namespace Assets.Scripts.Movement
             defaultFov = cam.fieldOfView;
             cameraTransform = cam.transform;
 
-            inventory.OnItemAdded += HandleItemChange;
-            inventory.OnItemRemoved += HandleItemChange;
-            inventory.OnItemSwitched += () => HandleItemChange(string.Empty);
+            inventory.OnItemAdded.Subscribe(HandleItemChange).AddTo(disposables);
+            inventory.OnItemRemoved.Subscribe(HandleItemChange).AddTo(disposables);
+            inventory.OnItemSwitched.Subscribe(_ => HandleItemChange(string.Empty)).AddTo(disposables);
         }
         private void Update()
         {
@@ -98,7 +101,7 @@ namespace Assets.Scripts.Movement
                 keyInput = new Vector3(inputSource.VectorBinds[InputHandler.InputBind.WASD].x, 0f, inputSource.VectorBinds[InputHandler.InputBind.WASD].y);
                 mouseInput = inputSource.VectorBinds[InputHandler.InputBind.LOOK] * Sensitivity;
 
-                StartCoroutine("GenerateNoise");
+                GenerateNoiseAsync(this.GetCancellationTokenOnDestroy()).Forget();
                 noiseRot = Vector3.Lerp(noiseRot, generatedNoise, noiseRotLerpSpeed * Time.deltaTime);
 
                 xRot -= mouseInput.y + recoilOffset;
@@ -127,9 +130,9 @@ namespace Assets.Scripts.Movement
             }
         }
 
-        private IEnumerator GenerateNoise()
+        private async UniTask GenerateNoiseAsync(System.Threading.CancellationToken cancellationToken)
         {
-            yield return new WaitForSeconds(1f / noiseGenerationSpeed);
+            await UniTask.Delay(TimeSpan.FromSeconds(1f / noiseGenerationSpeed), cancellationToken: cancellationToken);
             generatedNoise = new Vector3(
                 Random.Range(-curNoiseRot.x, curNoiseRot.x),
                 Random.Range(-curNoiseRot.y, curNoiseRot.y),
@@ -146,18 +149,22 @@ namespace Assets.Scripts.Movement
                 WeaponDataController weapon = inventory.AllInGameItems.Find(n => n.BaseData.Id == baseWeapon.Id) as WeaponDataController;
                 if (weapon != null)
                 {
-                    weapon.OnFire -= HandleRecoil;
-                    weapon.OnFire += HandleRecoil;
+                    // Disposed via CompositeDisposable
+                    weapon.OnFire.Subscribe(HandleRecoil).AddTo(disposables);
 
                     weapon.OnAimed -= () => OnAimed(true);
                     weapon.OnUnAimed -= () => OnAimed(false);
 
-                    weapon.OnAimed += () => OnAimed(true);
-                    weapon.OnUnAimed += () => OnAimed(false);
+                    weapon.OnAimed.Subscribe(_ => OnAimed(true)).AddTo(disposables);
+                    weapon.OnUnAimed.Subscribe(_ => OnAimed(false)).AddTo(disposables);
                 }
             }
         }
         private void OnAimed(bool v) => aimed = v;
         private void HandleRecoil() => recoilOffset = savedRecoil;
+        private void OnDestroy()
+        {
+            disposables.Dispose();
+        }
     }
 }

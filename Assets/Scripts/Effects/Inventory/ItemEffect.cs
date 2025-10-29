@@ -1,6 +1,6 @@
-﻿using Assets.Scripts.Inventory;
+﻿using Boundle.Inventory;
 
-namespace Assets.Scripts.Effects
+namespace Boundle.Effects
 {
     public abstract class ItemEffect : Effect
     {

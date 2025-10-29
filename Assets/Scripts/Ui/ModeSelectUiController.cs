@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace Assets.Scripts.Ui
+namespace Boundle.Ui
 {
     public class ModeSelectUiController : MonoBehaviour
     {

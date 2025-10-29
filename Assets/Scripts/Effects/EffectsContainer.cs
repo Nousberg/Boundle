@@ -1,19 +1,22 @@
 using System;
 using Photon.Pun;
 using System.Collections.Generic;
-using Assets.Scripts.Saving.EffectsData;
+using Boundle.Saving.EffectsData;
 using UnityEngine;
-using Assets.Scripts.Entities;
-using Assets.Scripts.Inventory;
+using Boundle.Entities;
+using Boundle.Inventory;
+using R3;
 
-namespace Assets.Scripts.Effects
+namespace Boundle.Effects
 {
     public class EffectContainer : MonoBehaviour
     {
         public List<Effect> Effects { get; private set; } = new List<Effect>();
 
-        public event Action<Effect> OnEffectAdded;
-        public event Action<Effect> OnEffectRemoved;
+        private readonly Subject<Effect> onEffectAddedSubject = new Subject<Effect>();
+        public Observable<Effect> OnEffectAdded => onEffectAddedSubject;
+        private readonly Subject<Effect> onEffectRemovedSubject = new Subject<Effect>();
+        public Observable<Effect> OnEffectRemoved => onEffectRemovedSubject;
 
         private PhotonView view => GetComponent<PhotonView>();
 
@@ -75,7 +78,7 @@ namespace Assets.Scripts.Effects
                     {
                         effect.OnEffectEnded += HandleEffectEnd;
                         Effects.Add(effect);
-                        OnEffectAdded?.Invoke(effect);
+                        onEffectAddedSubject.OnNext();
                     }
                 }
             }
@@ -95,7 +98,7 @@ namespace Assets.Scripts.Effects
                 {
                     findedEffect.StopEffect();
                     Effects.Remove(findedEffect);
-                    OnEffectRemoved?.Invoke(findedEffect);
+                    onEffectRemovedSubject.OnNext();
                 }
             }
             else
@@ -109,14 +112,19 @@ namespace Assets.Scripts.Effects
                     return;
 
                 Effects.Remove(effect);
-                OnEffectRemoved?.Invoke(effect);
+                onEffectRemovedSubject.OnNext();
             }
         }
 
         private void HandleEffectEnd(Effect effect)
         {
             Effects.Remove(effect);
-            OnEffectRemoved?.Invoke(effect);
+            onEffectRemovedSubject.OnNext();
+        }
+        private void OnDestroy()
+        {
+            onEffectAddedSubject.Dispose();
+            onEffectRemovedSubject.Dispose();
         }
     }
 }

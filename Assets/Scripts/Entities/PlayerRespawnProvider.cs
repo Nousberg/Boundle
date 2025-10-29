@@ -1,10 +1,10 @@
-﻿using System.Collections;
-using UnityEngine;
-using Assets.Scripts.Core.Input_System;
-using Assets.Scripts.Core.Environment;
-using Assets.Scripts.Entities.Abilities;
+﻿using UnityEngine;
+using Boundle.Core.Input_System;
+using Boundle.Core.Environment;
+using Boundle.Entities.Abilities;
+using Cysharp.Threading.Tasks;
 
-namespace Assets.Scripts.Entities
+namespace Boundle.Entities
 {
     [RequireComponent(typeof(Entity))]
     [RequireComponent(typeof(FlyAbility))]
@@ -26,9 +26,9 @@ namespace Assets.Scripts.Entities
             this.input = input;
             this.sceneData = sceneData;
 
-            player.OnDeath += () => { StartCoroutine(Respawn()); };
+            player.OnDeath += () => { RespawnAsync(this.GetCancellationTokenOnDestroy()).Forget(); };
         }
-        private IEnumerator Respawn()
+        private async UniTask RespawnAsync(System.Threading.CancellationToken cancellationToken)
         {
             if (respawning)
                 yield break;
@@ -41,7 +41,7 @@ namespace Assets.Scripts.Entities
 
             rb.constraints = RigidbodyConstraints.None;
             
-            yield return new WaitForSeconds(respawnDuration);
+            await UniTask.Delay(TimeSpan.FromSeconds(respawnDuration), cancellationToken: cancellationToken);
 
             input.BlockInput(false);
             player.Heal(player.BaseHealth);

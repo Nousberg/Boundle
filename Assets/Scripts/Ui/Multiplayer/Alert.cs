@@ -1,10 +1,10 @@
 ﻿using DG.Tweening;
-using System.Collections;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using Cysharp.Threading.Tasks;
 
-namespace Assets.Scripts.Ui.Multiplayer
+namespace Boundle.Ui.Multiplayer
 {
     public class Alert : MonoBehaviour
     {
@@ -37,15 +37,15 @@ namespace Assets.Scripts.Ui.Multiplayer
         public void SetLoadingProgress(float progress)
         {
             StopCoroutine(nameof(LerpLoading));
-            StartCoroutine(LerpLoading(progress));
+            LerpLoadingAsync(progress, this.GetCancellationTokenOnDestroy()).Forget();
         }
 
-        private IEnumerator LerpLoading(float val)
+        private async UniTask LerpLoadingAsync(float val, System.Threading.CancellationToken cancellationToken)
         {
             while (val / Progress.fillAmount < 0.98f)
             {
                 val = Mathf.Lerp(Progress.fillAmount, val, loadingLerp * Time.deltaTime);
-                yield return null;
+                await UniTask.Yield(cancellationToken);
             }
         }
         private void OnDestroy() => DOTween.Kill(gameObject);

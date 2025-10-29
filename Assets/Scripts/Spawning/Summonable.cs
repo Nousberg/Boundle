@@ -1,6 +1,6 @@
 ﻿using UnityEngine;
 
-namespace Assets.Scripts
+namespace Boundle
 {
     public abstract class Summonable : MonoBehaviour
     {

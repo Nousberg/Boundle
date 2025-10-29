@@ -1,9 +1,9 @@
-﻿using Assets.Scripts.Ui.Player;
+﻿using Boundle.Ui.Player;
 using System.IO;
 using UnityEngine;
 using UnityEngine.Audio;
 
-namespace Assets.Scripts.Core.Sound
+namespace Boundle.Core.Sound
 {
     public class SettingsInitializer : MonoBehaviour
     {

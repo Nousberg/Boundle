@@ -5,7 +5,7 @@ using System.Net.Http;
 using System.Linq;
 using Cysharp.Threading.Tasks;
 
-namespace Assets.Scripts.Network
+namespace Boundle.Network
 {
     public class PastebinModsSynchronizer : ModsSynchronizer
     {

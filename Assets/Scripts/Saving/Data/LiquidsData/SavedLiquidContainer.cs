@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 
-namespace Assets.Scripts.Saving.Data.LiquidsData
+namespace Boundle.Saving.Data.LiquidsData
 {
     [Serializable]
     public class SavedLiquidContainer

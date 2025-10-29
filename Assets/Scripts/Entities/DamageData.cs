@@ -1,4 +1,4 @@
-﻿namespace Assets.Scripts.Entities
+﻿namespace Boundle.Entities
 {
     public class DamageData
     {

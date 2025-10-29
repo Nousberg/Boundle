@@ -1,4 +1,4 @@
-﻿using Assets.Scripts.Network;
+﻿using Boundle.Network;
 using Newtonsoft.Json;
 using Photon.Pun;
 using Photon.Realtime;
@@ -10,7 +10,7 @@ using UnityEditor;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace Assets.Scripts.Ui.Multiplayer
+namespace Boundle.Ui.Multiplayer
 {
     [RequireComponent(typeof(SceneInfo))]
     public class RoomsVisualizer : MonoBehaviourPunCallbacks

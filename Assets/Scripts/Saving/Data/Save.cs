@@ -1,4 +1,4 @@
-﻿namespace Assets.Scripts.Saving.Data
+﻿namespace Boundle.Saving.Data
 {
     public class Save
     {

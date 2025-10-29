@@ -1,9 +1,9 @@
-﻿using Assets.Scripts.Network.Chat;
+﻿using Boundle.Network.Chat;
 using Photon.Pun;
 using System;
 using UnityEngine;
 
-namespace Assets.Scripts.Ui.Chat
+namespace Boundle.Ui.Chat
 {
     [RequireComponent(typeof(ChatInputHandler))]
     public class ChatInteractProvider : MonoBehaviour

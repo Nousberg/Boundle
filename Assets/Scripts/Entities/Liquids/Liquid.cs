@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace Assets.Scripts.Entities.Liquids
+namespace Boundle.Entities.Liquids
 {
     [Serializable]
     public class Liquid

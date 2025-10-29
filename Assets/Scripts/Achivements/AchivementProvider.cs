@@ -1,9 +1,9 @@
-﻿using Assets.Scripts.Entities;
-using Assets.Scripts.Saving;
+﻿using Boundle.Entities;
+using Boundle.Saving;
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace Assets.Scripts.Achivements
+namespace Boundle.Achivements
 {
     [RequireComponent(typeof(Entity))]
     public class AchivementProvider : MonoBehaviour

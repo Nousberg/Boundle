@@ -1,4 +1,4 @@
-﻿namespace Assets.Scripts.Core.Mods
+﻿namespace Boundle.Core.Mods
 {
     public class ManifestData
     {

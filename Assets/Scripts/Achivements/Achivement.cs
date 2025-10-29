@@ -1,6 +1,6 @@
 using System;
 
-namespace Assets.Scripts.Achivements
+namespace Boundle.Achivements
 {
     [Serializable]
     public class Achivement

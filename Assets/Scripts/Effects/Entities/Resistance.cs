@@ -1,7 +1,7 @@
-﻿using Assets.Scripts.Entities;
+﻿using Boundle.Entities;
 using UnityEngine;
 
-namespace Assets.Scripts.Effects
+namespace Boundle.Effects
 {
     public class Resistance : DamageEffect
     {

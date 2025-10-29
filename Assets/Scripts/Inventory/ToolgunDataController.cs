@@ -1,13 +1,13 @@
-using Assets.Scripts.Core.Input_System;
-using Assets.Scripts.Core.InputSystem;
-using Assets.Scripts.Network;
-using Assets.Scripts.Spawning;
+using Boundle.Core.Input_System;
+using Boundle.Core.InputSystem;
+using Boundle.Network;
+using Boundle.Spawning;
 using Photon.Pun;
 using System;
 using System.Collections;
 using UnityEngine;
 
-namespace Assets.Scripts.Inventory
+namespace Boundle.Inventory
 {
     public class ToolgunDataController : ItemDataController
     {

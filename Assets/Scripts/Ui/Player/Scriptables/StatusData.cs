@@ -1,6 +1,6 @@
 ﻿using UnityEngine;
 
-namespace Assets.Scripts.Ui.Player.Scriptables
+namespace Boundle.Ui.Player.Scriptables
 {
     [CreateAssetMenu(fileName = "Status", menuName = "ScriptableObjects/Multiplayer/Status")]
     public class StatusData : ScriptableObject

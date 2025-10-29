@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.IO;
 
-namespace Assets.Scripts.Saving
+namespace Boundle.Saving
 {
     public static class JsonSaver
     {

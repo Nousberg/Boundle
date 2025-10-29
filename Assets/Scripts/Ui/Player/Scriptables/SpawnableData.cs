@@ -1,6 +1,6 @@
 ﻿using UnityEngine;
 
-namespace Assets.Scripts.Ui.Player.Scriptables
+namespace Boundle.Ui.Player.Scriptables
 {
     [CreateAssetMenu(fileName = "Spawnable", menuName = "ScriptableObjects/Summoning/Spawnable")]
     public class SpawnableData : ScriptableObject

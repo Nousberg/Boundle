@@ -1,10 +1,10 @@
-﻿using Assets.Scripts.Network.Chat;
-using Assets.Scripts.Network;
+﻿using Boundle.Network.Chat;
+using Boundle.Network;
 using Photon.Pun;
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace Assets.Scripts.Ui.Chat
+namespace Boundle.Ui.Chat
 {
     [RequireComponent(typeof(PhotonView))]
     public class UiChatController : MonoBehaviour

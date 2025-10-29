@@ -1,17 +1,17 @@
-using Assets.Scripts.Core.Interfaces;
-using Assets.Scripts.Entities.Liquids;
-using Assets.Scripts.Core.Environment;
+using Boundle.Core.Interfaces;
+using Boundle.Entities.Liquids;
+using Boundle.Core.Environment;
 using System;
-using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using Photon.Pun;
-using Assets.Scripts.Core;
+using Boundle.Core;
 using System.Linq;
-using Assets.Scripts.Effects;
-using Assets.Scripts.Inventory;
+using Boundle.Effects;
+using Boundle.Inventory;
+using Cysharp.Threading.Tasks;
 
-namespace Assets.Scripts.Entities
+namespace Boundle.Entities
 {
     [RequireComponent(typeof(PhysicsPropertiesContainer))]
     [RequireComponent(typeof(LiquidContainer))]
@@ -172,7 +172,7 @@ namespace Assets.Scripts.Entities
             }
             return false;
         }
-        private IEnumerator ApplyBloodloss(float damage)
+        private async UniTask ApplyBloodlossAsync(float damage, System.Threading.CancellationToken cancellationToken)
         {
             float dividedDamage = damage / 2f;
 
@@ -188,7 +188,7 @@ namespace Assets.Scripts.Entities
             Health = Mathf.Max(Health - dividedDamage / (clampedDamageInfluenceFactors), 0f);
 
             if (Dead())
-                yield break;
+                return;
 
             float bloodloss = dividedDamage / BaseHealth;
             float clampedBloodloss = Mathf.Min(bloodloss, 1f);
@@ -200,7 +200,7 @@ namespace Assets.Scripts.Entities
             while (duration > elapsedTime)
             {
                 if (Dead())
-                    yield break;
+                    return;
 
                 elapsedTime += Time.deltaTime;
 
@@ -209,7 +209,7 @@ namespace Assets.Scripts.Entities
                 Health = Mathf.Max(Health - damage * timeFactor, 0f);
                 liquids.Pumpout(LiquidContainer.LiquidType.Blood, normalBloodAmount * timeFactor);
 
-                yield return null;
+                await UniTask.Yield(cancellationToken);
             }
         }
         [PunRPC]
@@ -268,7 +268,7 @@ namespace Assets.Scripts.Entities
 
                     OnDamageTaken?.Invoke(amount);
 
-                    StartCoroutine(ApplyBloodloss(amount));
+                    ApplyBloodlossAsync(amount, this.GetCancellationTokenOnDestroy()).Forget();
                 }
             }
             else

@@ -1,7 +1,7 @@
 ﻿using System.Collections.Generic;
 using UnityEngine;
 
-namespace Assets.Scripts.Ui.Core
+namespace Boundle.Ui.Core
 {
     public class Window : MonoBehaviour
     {

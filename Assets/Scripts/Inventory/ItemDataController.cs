@@ -1,9 +1,9 @@
-﻿using Assets.Scripts.Inventory.Scriptables;
-using Assets.Scripts.Inventory.DynamicData;
+﻿using Boundle.Inventory.Scriptables;
+using Boundle.Inventory.DynamicData;
 using System;
 using UnityEngine;
 
-namespace Assets.Scripts.Inventory
+namespace Boundle.Inventory
 {
     public class ItemDataController : MonoBehaviour
     {

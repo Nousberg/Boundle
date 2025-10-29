@@ -2,9 +2,9 @@
 using System.Collections.Generic;
 using UnityEngine;
 using Photon.Pun;
-using Assets.Scripts.Spawning;
+using Boundle.Spawning;
 
-namespace Assets.Scripts.Network.Chat
+namespace Boundle.Network.Chat
 {
     [RequireComponent(typeof(CommandParser))]
     [RequireComponent(typeof(Summonables))]

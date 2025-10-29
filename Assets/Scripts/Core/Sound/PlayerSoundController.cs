@@ -1,15 +1,18 @@
-﻿using Assets.Scripts.Inventory;
-using Assets.Scripts.Inventory.Scriptables;
-using Assets.Scripts.Movement;
+﻿using Boundle.Inventory;
+using Boundle.Inventory.Scriptables;
+using Boundle.Movement;
 using UnityEngine;
 using Photon.Pun;
-using Assets.Scripts.Entities;
+using Boundle.Entities;
+using R3;
+using System;
 
-namespace Assets.Scripts.Core.Sound
+namespace Boundle.Core.Sound
 {
     [RequireComponent(typeof(PhotonView))]
     public class PlayerSoundController : MonoBehaviour
     {
+        private readonly CompositeDisposable disposables = new CompositeDisposable();
         [Header("Sources")]
         [SerializeField] private AudioSource wind;
         [SerializeField] private AudioSource tinnitus;
@@ -44,12 +47,12 @@ namespace Assets.Scripts.Core.Sound
             soundManager.AddSource(new SoundManager.SoundSource(905, wind));
             soundManager.AddSource(new SoundManager.SoundSource(906, weapon));
 
-            inventory.OnItemSwitched += () => { 
-                WeaponSfx(itemSwitchSourceId, itemSwitchClipId);
+            inventory.OnItemSwitched.Subscribe(_ => { 
+                WeaponSfx(itemSwitchSourceId, itemSwitchClipId)).AddTo(disposables);
                 UpdateReloadBase(string.Empty);
             };
-            inventory.OnItemAdded += UpdateReloadBase;
-            inventory.OnItemRemoved += UpdateReloadBase;
+            inventory.OnItemAdded.Subscribe(UpdateReloadBase).AddTo(disposables);
+            inventory.OnItemRemoved.Subscribe(UpdateReloadBase).AddTo(disposables);
 
             soundManager.Play(904, 2, Vector3.zero, 1f, 1f, true);
             soundManager.Play(905, 3, Vector3.zero, 1f, 1f, true);
@@ -87,17 +90,21 @@ namespace Assets.Scripts.Core.Sound
                     if (itemData is BaseWeaponData weaponData && itemController is WeaponDataController weaponController)
                     {
                         weaponController.OnReload -= () => WeaponSfx(weaponData.SoundSourceId, weaponData.ReloadSoundId);
-                        weaponController.OnReload += () => WeaponSfx(weaponData.SoundSourceId, weaponData.ReloadSoundId);
+                        weaponController.OnReload.Subscribe(_ => WeaponSfx(weaponData.SoundSourceId, weaponData.ReloadSoundId)).AddTo(disposables);
 
                         weaponController.OnFire -= () => WeaponSfx(weaponData.SoundSourceId, weaponData.FireSoundId);
-                        weaponController.OnFire += () => WeaponSfx(weaponData.SoundSourceId, weaponData.FireSoundId);
+                        weaponController.OnFire.Subscribe(_ => WeaponSfx(weaponData.SoundSourceId, weaponData.FireSoundId)).AddTo(disposables);
 
                         weaponController.OnOutOfAmmo -= () => WeaponSfx(weaponData.SoundSourceId, weaponData.NoAmmoSoundId);
-                        weaponController.OnOutOfAmmo += () => WeaponSfx(weaponData.SoundSourceId, weaponData.NoAmmoSoundId);
+                        weaponController.OnOutOfAmmo.Subscribe(_ => WeaponSfx(weaponData.SoundSourceId, weaponData.NoAmmoSoundId)).AddTo(disposables);
                     }
                 }
             }
         }
         private void WeaponSfx(int sourceId, int clipId) => soundManager.View.RPC(nameof(SoundManager.Play), RpcTarget.All, sourceId, clipId, Vector3.zero, 1f, 1f, false, false, false);
+        private void OnDestroy()
+        {
+            disposables.Dispose();
+        }
     }
 }

@@ -2,7 +2,7 @@
 using Photon.Pun;
 using TMPro;
 
-namespace Assets.Scripts.Ui.Multiplayer
+namespace Boundle.Ui.Multiplayer
 {
     public class PlayerInfoVisualizer : MonoBehaviourPun, IPunObservable
     {

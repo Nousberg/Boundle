@@ -3,7 +3,7 @@ using Photon.Pun;
 using System;
 using System.Collections.Generic;
 
-namespace Assets.Scripts.Core.Sound
+namespace Boundle.Core.Sound
 {
     [RequireComponent(typeof(PhotonView))]
     public class SoundManager : MonoBehaviour

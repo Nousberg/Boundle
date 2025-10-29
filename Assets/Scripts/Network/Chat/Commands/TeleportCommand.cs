@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace Assets.Scripts.Network.Chat.Commands
+namespace Boundle.Network.Chat.Commands
 {
     public class TeleportCommand : Command
     {

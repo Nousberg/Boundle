@@ -1,13 +1,13 @@
-﻿using Assets.Scripts.Core.Input_System;
-using Assets.Scripts.Entities;
-using Assets.Scripts.Entities.Abilities;
-using Assets.Scripts.Inventory;
-using Assets.Scripts.Inventory.DynamicData;
-using Assets.Scripts.Inventory.Scriptables;
-using Assets.Scripts.Movement;
-using Assets.Scripts.Network;
-using Assets.Scripts.Ui.Core;
-using Assets.Scripts.Ui.Player.Scriptables;
+﻿using Boundle.Core.Input_System;
+using Boundle.Entities;
+using Boundle.Entities.Abilities;
+using Boundle.Inventory;
+using Boundle.Inventory.DynamicData;
+using Boundle.Inventory.Scriptables;
+using Boundle.Movement;
+using Boundle.Network;
+using Boundle.Ui.Core;
+using Boundle.Ui.Player.Scriptables;
 using DG.Tweening;
 using Photon.Pun;
 using System;
@@ -21,14 +21,16 @@ using UnityEngine.Rendering;
 using UnityEngine.Rendering.Universal;
 using UnityEngine.UI;
 using Newtonsoft.Json;
-using Assets.Scripts.Interactables;
-using Assets.Scripts.Core;
-using Assets.Scripts.Core.Sound;
+using Boundle.Interactables;
+using Boundle.Core;
+using Boundle.Core.Sound;
+using R3;
 
-namespace Assets.Scripts.Ui.Player
+namespace Boundle.Ui.Player
 {
     public class GameVisualManager : MonoBehaviourPunCallbacks
     {
+        private readonly CompositeDisposable disposables = new CompositeDisposable();
         [Header("References")]
         [SerializeField] private List<SpawnableData> spawnables = new List<SpawnableData>();
         [SerializeField] private List<StatusData> statuses = new List<StatusData>();
@@ -165,26 +167,26 @@ namespace Assets.Scripts.Ui.Player
             player.OnDamageTaken += (dmg) =>
             {
                 StopCoroutine(nameof(OvershootBloodscreen));
-                StartCoroutine(OvershootBloodscreen(dmg));
+                OvershootBloodscreenAsync(dmg, this.GetCancellationTokenOnDestroy()).Forget();
             };
 
             player.OnDeath += () =>
             {
                 ToggleChat(false);
                 ToggleSettings(false);
-                StartCoroutine(DeadProfile());
+                DeadProfileAsync(this.GetCancellationTokenOnDestroy()).Forget();
             };
 
-            networkData.OnRightsEdit += PropertiesUsability;
+            networkData.OnRightsEdit.Subscribe(PropertiesUsability).AddTo(disposables);
 
-            inventory.OnItemSwitched += UpdateInventory;
+            inventory.OnItemSwitched.Subscribe(UpdateInventory).AddTo(disposables);
             inventory.OnItemAdded += (name) => ShowInventoryUpdate("+ " + name);
             inventory.OnItemRemoved += (name) => ShowInventoryUpdate("- " + name);
 
             ToggleCursor(false);
             UpdateInventory();
             PropertiesUsability();
-            StartCoroutine(RefreshPlayerList());
+            RefreshPlayerListAsync(this.GetCancellationTokenOnDestroy()).Forget();
 
             foreach (var obj in spawnables)
             {
@@ -227,10 +229,10 @@ namespace Assets.Scripts.Ui.Player
             ApplySettings();
         }
 
-        public override void OnPlayerEnteredRoom(Photon.Realtime.Player newPlayer) => StartCoroutine(RefreshPlayerList());
+        public override void OnPlayerEnteredRoom(Photon.Realtime.Player newPlayer) => RefreshPlayerListAsync(this.GetCancellationTokenOnDestroy()).Forget();
         public override void OnPlayerLeftRoom(Photon.Realtime.Player otherPlayer)
         {
-            StartCoroutine(RefreshPlayerList());
+            RefreshPlayerListAsync(this.GetCancellationTokenOnDestroy()).Forget();
 
             if (otherPlayer.ActorNumber == spectateTarget)
                 StopSpectating();
@@ -255,9 +257,9 @@ namespace Assets.Scripts.Ui.Player
             }
         }
 
-        private IEnumerator RefreshPlayerList()
+        private async UniTask RefreshPlayerListAsync(, System.Threading.CancellationToken cancellationToken)
         {
-            yield return new WaitForSeconds(2.5f);
+            await UniTask.Delay(TimeSpan.FromSeconds(2.5f), cancellationToken: cancellationToken);
 
             foreach (var plr in players)
                 Destroy(plr);
@@ -369,18 +371,18 @@ namespace Assets.Scripts.Ui.Player
                 }
             }
         }
-        private IEnumerator DeadProfile()
+        private async UniTask DeadProfileAsync(, System.Threading.CancellationToken cancellationToken)
         {
             while (player.Health == 0f)
             {
-                yield return null;
+                await UniTask.Yield(cancellationToken);
                 deadGraphics.weight = Mathf.Lerp(deadGraphics.weight, 1f, weightSpeed * Time.deltaTime);
                 mainUiGroup.alpha = Mathf.Lerp(mainUiGroup.alpha, 0f, mainUiSpeed * Time.deltaTime);
             }
 
             while (deadGraphics.weight > minWeight)
             {
-                yield return null;
+                await UniTask.Yield(cancellationToken);
                 deadGraphics.weight = Mathf.Lerp(deadGraphics.weight, 0f, weightSpeed * Time.deltaTime);
                 mainUiGroup.alpha = Mathf.Lerp(mainUiGroup.alpha, 1f, mainUiSpeed * Time.deltaTime);
             }
@@ -455,17 +457,17 @@ namespace Assets.Scripts.Ui.Player
                 {
                     if (itemController is WeaponDataController weapon)
                     {
-                        weapon.OnAmmoChanged -= UpdateItemInfo;
-                        weapon.OnAmmoChanged += UpdateItemInfo;
+                        // Disposed via CompositeDisposable
+                        weapon.OnAmmoChanged.Subscribe(UpdateItemInfo).AddTo(disposables);
 
-                        weapon.OnOutOfAmmo -= UpdateAmmoContainerOpacity;
-                        weapon.OnOutOfAmmo += UpdateAmmoContainerOpacity;
+                        // Disposed via CompositeDisposable
+                        weapon.OnOutOfAmmo.Subscribe(UpdateAmmoContainerOpacity).AddTo(disposables);
 
-                        weapon.OnReload -= UpdateAmmoContainerOpacity;
-                        weapon.OnReload += UpdateAmmoContainerOpacity;
+                        // Disposed via CompositeDisposable
+                        weapon.OnReload.Subscribe(UpdateAmmoContainerOpacity).AddTo(disposables);
                         
-                        weapon.OnReloadEnd -= UpdateAmmoContainerOpacity;
-                        weapon.OnReloadEnd += UpdateAmmoContainerOpacity;
+                        // Disposed via CompositeDisposable
+                        weapon.OnReloadEnd.Subscribe(UpdateAmmoContainerOpacity).AddTo(disposables);
                     }
                 }
             }
@@ -585,7 +587,7 @@ namespace Assets.Scripts.Ui.Player
             PhotonNetwork.CurrentRoom.SetCustomProperties(props);
         }
 
-        private IEnumerator OvershootBloodscreen(float damage)
+        private async UniTask OvershootBloodscreenAsync(float damage, System.Threading.CancellationToken cancellationToken)
         {
             canUpdateBloodscreen = false;
 
@@ -598,7 +600,7 @@ namespace Assets.Scripts.Ui.Player
 
                 bloodScreen.color = Color.Lerp(bloodScreen.color, targetBloodscreenColor, transperencySpeed * Time.deltaTime);
 
-                yield return null;
+                await UniTask.Yield(cancellationToken);
             }
 
             canUpdateBloodscreen = true;
@@ -740,6 +742,10 @@ namespace Assets.Scripts.Ui.Player
         {
             DataContainer.settings.resolution = (int)value;
             resolutionLabel.text = $"Resolution: {value}";
+        }
+        private void OnDestroy()
+        {
+            disposables.Dispose();
         }
     }
 }

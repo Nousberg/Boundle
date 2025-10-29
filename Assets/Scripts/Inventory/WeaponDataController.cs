@@ -1,13 +1,13 @@
-﻿using Assets.Scripts.Entities;
-using Assets.Scripts.Entities.Liquids;
-using Assets.Scripts.Inventory.DynamicData;
-using Assets.Scripts.Inventory.Scriptables;
+﻿using Boundle.Entities;
+using Boundle.Entities.Liquids;
+using Boundle.Inventory.DynamicData;
+using Boundle.Inventory.Scriptables;
 using Photon.Pun;
 using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace Assets.Scripts.Inventory
+namespace Boundle.Inventory
 {
     public abstract class WeaponDataController : ItemDataController
     {

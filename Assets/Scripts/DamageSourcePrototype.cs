@@ -1,8 +1,8 @@
-﻿using Assets.Scripts.Entities;
+﻿using Boundle.Entities;
 using Photon.Pun;
 using UnityEngine;
 
-namespace Assets.Scripts
+namespace Boundle
 {
     [RequireComponent(typeof(Entity))]
     [RequireComponent(typeof(PhotonView))]

@@ -1,7 +1,7 @@
-﻿using Assets.Scripts.Entities;
+﻿using Boundle.Entities;
 using UnityEngine;
 
-namespace Assets.Scripts.Spawning
+namespace Boundle.Spawning
 {
     [RequireComponent(typeof(Entity))]
     public class SummonableEnemy : Summonable

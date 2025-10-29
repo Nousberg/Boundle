@@ -1,13 +1,13 @@
-﻿using Assets.Scripts.Entities;
-using Assets.Scripts.Network.Chat;
-using Assets.Scripts.Network.Chat.Commands;
+﻿using Boundle.Entities;
+using Boundle.Network.Chat;
+using Boundle.Network.Chat.Commands;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text.RegularExpressions;
 using UnityEngine;
 
-namespace Assets.Scripts.Network
+namespace Boundle.Network
 {
     public class CommandParser : MonoBehaviour
     {

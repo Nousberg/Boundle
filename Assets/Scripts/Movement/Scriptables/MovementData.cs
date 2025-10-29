@@ -1,6 +1,6 @@
 ﻿using UnityEngine;
 
-namespace Assets.Scripts.Movement.Scriptables
+namespace Boundle.Movement.Scriptables
 {
     [CreateAssetMenu(fileName = "Data", menuName = "ScriptableObjects/Movement/Data")]
     public class MovementData : ScriptableObject

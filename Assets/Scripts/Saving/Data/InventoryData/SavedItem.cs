@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace Assets.Scripts.Saving.Data.InventoryData
+namespace Boundle.Saving.Data.InventoryData
 {
     [Serializable]
     public class SavedItem : SavedElement

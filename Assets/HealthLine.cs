@@ -1,4 +1,4 @@
-﻿using Assets.Scripts.Entities;
+﻿using Boundle.Entities;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;

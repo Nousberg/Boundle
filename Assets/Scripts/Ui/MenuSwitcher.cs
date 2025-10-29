@@ -1,9 +1,9 @@
-﻿using Assets.Scripts.Core;
+﻿using Boundle.Core;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 
-namespace Assets.Scripts.Ui
+namespace Boundle.Ui
 {
     public class MenuSwitcher : MonoBehaviour
     {

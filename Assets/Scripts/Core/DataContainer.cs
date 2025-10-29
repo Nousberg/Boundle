@@ -1,8 +1,8 @@
-﻿using Assets.Scripts.Entities;
-using Assets.Scripts.Ui.Player;
+﻿using Boundle.Entities;
+using Boundle.Ui.Player;
 using System.Collections.Generic;
 
-namespace Assets.Scripts.Core
+namespace Boundle.Core
 {
     public static class DataContainer
     {

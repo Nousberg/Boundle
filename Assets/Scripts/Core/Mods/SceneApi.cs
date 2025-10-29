@@ -1,11 +1,11 @@
-﻿using Assets.Scripts.Network.Chat;
-using Assets.Scripts.Spawning;
+﻿using Boundle.Network.Chat;
+using Boundle.Spawning;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 
-namespace Assets.Scripts.Core.Mods
+namespace Boundle.Core.Mods
 {
     [RequireComponent(typeof(Summonables))]
     [RequireComponent(typeof(ChatInputHandler))]

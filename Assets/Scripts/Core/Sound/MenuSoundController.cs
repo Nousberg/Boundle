@@ -5,7 +5,7 @@ using System.Text;
 using System.Threading.Tasks;
 using UnityEngine;
 
-namespace Assets.Scripts.Core.Sound
+namespace Boundle.Core.Sound
 {
     public class MenuSoundController : MonoBehaviour
     {
